@@ -1,9 +1,9 @@
 # MetaDslx languages for defining DSLs
 
 The MetaDslx framework provides three custom languages for creating your own Domain Specific Languages (DSLs):
-* [Meta Model Language](Meta-Model-Language.md): C# code with some custom annotations (*.cs)
-* [Meta Generator Language](Meta-Generator-Language.md): Template-based code generator (*.mgen)
-* [Meta Compiler Language](Meta-Compiler-Language.md): Context-free grammatical rules for a textual DSL (*.mcomp)
+* [Meta Model Language](Meta-Model-Language): C# code with some custom annotations (*.cs)
+* [Meta Generator Language](Meta-Generator-Language): Template-based code generator (*.mgen)
+* [Meta Compiler Language](Meta-Compiler-Language): Context-free grammatical rules for a textual DSL (*.mcomp)
 
 The Meta-Model language provides a compact and human readable way of describing meta-models. The MetaDslx framework generates C# classes from this Meta-Model description. These C# classes form the basis of the implementation of the meta-model.
 
