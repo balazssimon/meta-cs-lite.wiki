@@ -93,7 +93,7 @@ end template
 
 Now the square brackets are part of the output, and they do not have to be escaped.
 
-The special quotation (guillemets) characters of [Xtend](https://www.eclipse.org/xtend/documentation/203_xtend_expressions.html#templates) can also be used if **quots** is specified after the **control** keyword:
+The special guillemets (quotation) characters of [Xtend](https://www.eclipse.org/xtend/documentation/203_xtend_expressions.html#templates) can also be used if **quots** is specified after the **control** keyword:
 
 ```
 control quots
