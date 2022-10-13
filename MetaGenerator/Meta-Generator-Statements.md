@@ -1,120 +1,71 @@
-Expessions and variable declarations in the Meta-Generator language have the same syntax as in C#. However, for readability reasons, control statements are different.
+Expessions and variable declarations in the Meta-Generator language have the same syntax as in C#. However, for readability reasons, control statements are different: the curly braces of code blocks should be omitted, and the statements must end with the **end** keyword followed by the starting keyword of the control statement. For example: **foreach - end foreach**, **if - end if**.
 
 The Meta-Generator language supports the following control statements:
-* return
 * if
 * switch
-* typed switch
+* foreach
+* for
 * while
-* repeat
-* loop
-
-## return statement
-
-The return statement has the same syntax as in C#, and it can only be used within a function. Templates cannot have return statements.
-
-The following examples show how variables can be declared, and how the return statement can be used:
-```
-template SumT1(int a, int b)
-    [int sum = a+b]
-	[int prod]
-	[prod = a*b]
-    The sum of [a]+[b] is [sum]
-    The product of [a]*[b] is [prod]
-end template
-
-function int SumF1(int a, int b)
-	int sum = a+b;
-	int prod;
-	prod = a*b;
-    return sum;
-end function
-```
-
-If the *SumT1* template is called with a=3 and b=5, the following will be returned:
-```
-    The sum of 3+5 is 8
-    The product of 3*5 is 15
-```
-
-Note that the variable declarations and variable assignments do not appear in the template output. This ensures that helper variables can be calculated inside a template without putting their values to the output unintentionally.
-
 
 ## if statement
 
-The *if* control statement allows conditional execution. An *if* statement has the following syntax:
+The **if** control statement allows conditional execution. An **if** statement has the following syntax within templates:
+
 ```
-    if (condition1)
-        // ...
-    else if (condition2)
-        // ...
-    else if (condition3)
-        // ...
-    else
-        // ...
-    end if
+  [if (condition1)]
+    // ...
+  [else if (condition2)]
+    // ...
+  [else if (condition3)]
+    // ...
+  [else]
+    // ...
+  [end if]
 ```
 
-The *else if* and *else* branches are optional, but the whole *if* statement must be closed with *end if*. The curly braces of C# are replaced with these constructs, since an *if* statement can also appear in a template and these constructs provide better readability.
+The **else if** and **else** branches are optional, but the whole **if** statement must be closed with **end if**. The curly braces of C# are replaced with these constructs to provide better readability.
 
-The following examples show how the *if* control statement can be used in templates and functions:
+The following example shows how the **if** control statement can be used in templates:
+
 ```
 template IfT1(int a, string msg)
-	[if (a > 0)]
+  [if (a > 0)]
 positive
-	[else if (a < 0)]
+  [else if (a < 0)]
 negative
-	[else]
+  [else]
 [msg]
-	[end if]
+  [end if]
 end template
-
-function string IfF1(int a, string msg)
-	if (a > 0)
-		return "positive";
-	else if (a < 0)
-		return "negative";
-	else
-		return msg;
-	end if
-end function
 
 template IfT2()
-Templates:
-    [IfT1(1, "hello")]
-    [IfT1(-1, "hello")]
-    [IfT1(0, "hello")]
-Functions:
-    [IfF1(1, "hello")]
-    [IfF1(-1, "hello")]
-    [IfF1(0, "hello")]
+  [IfT1(1, "hello")]
+  [IfT1(-1, "hello")]
+  [IfT1(0, "hello")]
 end template
 ```
 
-The output of the *IfT2* template is:
+The output of the *IfT2()* template is:
+
 ```
-Templates:
-    positive
-    negative
-    hello
-Functions:
-    positive
-    negative
-    hello
+  positive
+  negative
+  hello
 ```
 
 ## switch statement
 
-The *switch* control statement allows discriminating cases based on different values. A *switch* statement has the following syntax:
+The **switch** control statement allows discriminating cases based on different values. A **switch** statement has the following syntax within templates:
+
 ```
-    switch (variable)
-    case value1:
-        // ...
-    case value2, value3:
-        // ...
-    default:
-        // ...
-    end switch
+  [switch (variable)]
+  [case value1:]
+    // ...
+  [case value2:]
+    // ...
+  [default:]
+    // ...
+  [end switch]
 ```
 
 The number of cases is arbitrary, and they are optional. The default branch is also optional. The cases of a switch statement cannot continue through each other, the *switch* statement is only an abbreviation of a series of *if-else* statements. The above example is equivalent to:

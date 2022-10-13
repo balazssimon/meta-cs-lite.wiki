@@ -1,4 +1,4 @@
-# Templates
+## Templates
 
 The most important part of the Meta-Generator language is a template. Templates define what the generator outputs when it is executed.
 
@@ -57,7 +57,7 @@ namespace MGenTutorial
 }
 ```
 
-# Control characters
+## Control characters
 
 Expressions and statements inside a template must be enclosed between control characters. Everything outside the control characters are written directly to the output.
 
@@ -125,7 +125,7 @@ template GenerateHtml(string title)
 end template
 ```
 
-# Template body
+## Template body
 
 The body of a template can contain the following parts:
 
