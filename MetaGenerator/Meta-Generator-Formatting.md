@@ -126,14 +126,14 @@ enum Colors
 
 ## Separator
 
-Usually, the extra comma at the end of the enum above is not desirable. It can be eliminated by using the **$separator** keyword in the **foreach** loop:
+Usually, the extra comma at the end of the enum above is not desirable. It can be eliminated by using the **separator** keyword in the **foreach** loop:
 
 ```
 template GenerateEnum(string name, List<string> literals)
 [if (literals.Count <= 3) $single-line else $multi-line end if]
 enum [name]
 {
-  [foreach (var literal in literals) $separator ", "]
+  [foreach (var literal in literals) separator ", "]
   [literal]
   [end foreach]
 }
@@ -170,7 +170,7 @@ template GenerateEnum(string name, List<string> literals)
 [if (literals.Count <= 3) $single-line else $multi-line end if]
 enum [name]
 {
-  [foreach (var literal in literals) $separator ", "]
+  [foreach (var literal in literals) separator ", "]
   [literal][$skip-line-end]
   [end foreach]
 }
